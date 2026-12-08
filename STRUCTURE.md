@@ -12,6 +12,9 @@ corsair-hs80max-linux/
 ├── README.md                  # Project overview (updated in Phase 3)
 ├── STRUCTURE.md               # This file – keep in sync with changes
 ├── plans/                     # Planning & audit files
+├── flake.nix                  # Flake: exposes nixosModules.hs80max (no own inputs — tracks host nixpkgs)
+├── vscode_shell.nix           # VSCode-integrated dev shell (import <nixpkgs> based)
+├── .agents/skills/            # Repo-local skills (ponytail family, git-ignored) — see Key Facts
 ├── resources/
 │   ├── battery-protocol.md    # HS80 Max HID battery protocol (verified)
 │   ├── produktblatt.pdf       # Product datasheet
@@ -36,9 +39,7 @@ corsair-hs80max-linux/
 ├── extension/                 # GNOME Shell extension (Shell 50) – Phase 2
 │   ├── metadata.json
 │   ├── extension.js           # D-Bus client (com.corsair.hs80max) + status-file
-│   │                          # monitor (live updates) + tray UI
-│   │                          # (PanelMenu.Button via Main.panel.addToStatusArea,
-│   │                          #  left box, like the appindicator extension)
+│   │                          # monitor (live updates) + tray UI (see Key Facts)
 │   ├── stylesheet.css
 │   └── icons/
 │       ├── headset-disconnected-symbolic.svg
@@ -56,3 +57,5 @@ corsair-hs80max-linux/
 - Status file: `$XDG_RUNTIME_DIR/hs80max/status.json` (live data path for the extension; rewritten on every status change and refreshed at most every 60 s to keep the mtime fresh)
 - Volume app: GNOME system sound panel (`gnome-control-center sound`)
 - Extension UUID: `hs80max@originaljohann.dev`
+- Tray UI (`extension/extension.js`): `PanelMenu.Button` via `Main.panel.addToStatusArea(name, button, 1, 'left')` — the shell's own PanelMenuButton toggle behavior, like the appindicator extension
+- Skills: repo-local `.agents/skills/` (ponytail family, git-ignored, diverged from the npm/Home-Repo copies — read the local one for this repo's skill behavior)
