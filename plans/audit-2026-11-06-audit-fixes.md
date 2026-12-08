@@ -1,3 +1,8 @@
+---
+type: plan
+updated: 2026-11-06
+---
+
 # Plan: Fix the 2026-11-06 Audit Findings
 
 Findings from the `/ponytail-audit` report. Finding 2's scope was confirmed

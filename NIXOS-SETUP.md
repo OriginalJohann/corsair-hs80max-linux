@@ -1,3 +1,8 @@
+---
+type: note
+updated: 2026-11-06
+---
+
 # NixOS Setup – Integrating corsair-hs80max-linux as a Flake Module
 
 This guide explains how to integrate this project into a **flake-based NixOS

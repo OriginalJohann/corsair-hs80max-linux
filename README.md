@@ -1,4 +1,12 @@
+---
+type: note
+updated: 2026-11-06
+tags: [gnome, python]
+---
+
 # corsair-hs80max-linux
+
+Part of the **flosDevBox** hub repo: [github.com/OriginalJohann/flosDevBox](https://github.com/OriginalJohann/flosDevBox)
 
 GNOME integration for the **Corsair HS80 Max** headset: a background service that
 reads connection status, battery level and microphone state from the wireless

@@ -1,3 +1,8 @@
+---
+type: plan
+updated: 2026-11-06
+---
+
 # Implementation Plan – Audit Findings (2026-11-06)
 
 Implements all 8 findings from the repo audit (see

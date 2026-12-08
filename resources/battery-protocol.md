@@ -1,3 +1,9 @@
+---
+type: reference
+updated: 2026-10-30
+source: https://github.com/Sapd/HeadsetControl
+---
+
 # HS80 Max Wireless (1b1c:0a97) – HID Battery & Control Protocol
 
 Source: `Sapd/HeadsetControl` – `lib/devices/corsair_void_v2w.hpp`

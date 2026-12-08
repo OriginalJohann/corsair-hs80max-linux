@@ -1,3 +1,8 @@
+---
+type: plan
+updated: 2026-11-06
+---
+
 # Audit 2026-11-06 – Implementation Plan
 
 Implements all audit findings except #4 (vscode_shell.nix) and #5

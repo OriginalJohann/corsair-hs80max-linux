@@ -1,3 +1,8 @@
+---
+type: plan
+updated: 2026-11-06
+---
+
 # Plan: Audit fixes (audit-2026-11-06, round 2)
 
 Source: `/ponytail-audit` report, findings 1–4 (finding 5 excluded on user request).
