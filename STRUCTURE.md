@@ -14,7 +14,6 @@ corsair-hs80max-linux/
 ├── plans/                     # Planning & audit files
 ├── flake.nix                  # Flake: exposes nixosModules.hs80max (no own inputs — tracks host nixpkgs)
 ├── vscode_shell.nix           # VSCode-integrated dev shell (import <nixpkgs> based)
-├── .agents/skills/            # Repo-local skills (ponytail family, git-ignored) — see Key Facts
 ├── resources/
 │   ├── battery-protocol.md    # HS80 Max HID battery protocol (verified)
 │   ├── produktblatt.pdf       # Product datasheet
@@ -58,4 +57,3 @@ corsair-hs80max-linux/
 - Volume app: GNOME system sound panel (`gnome-control-center sound`)
 - Extension UUID: `hs80max@originaljohann.dev`
 - Tray UI (`extension/extension.js`): `PanelMenu.Button` via `Main.panel.addToStatusArea(name, button, 1, 'left')` — the shell's own PanelMenuButton toggle behavior, like the appindicator extension
-- Skills: repo-local `.agents/skills/` (ponytail family, git-ignored, diverged from the npm/Home-Repo copies — read the local one for this repo's skill behavior)
