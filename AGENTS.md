@@ -6,6 +6,5 @@ Paths resolve against THIS repo root.
 
 ## Project Specifics (corsair-hs80max-linux)
 
-- **Communication Language:** German (user communication).
+- **Communication Language:** English.
 - **Code comments & documentation:** English.
-- **Shell:** fish
