@@ -38,7 +38,7 @@ owning the `com.corsair.hs80max` name.
 ## 1. Prerequisites
 
 - NixOS with the **flake workflow** enabled (`nix.settings.experimental-features = [ "nix-command" "flakes" ];`).
-- GNOME desktop with **GNOME Shell 50** (e.g. NixOS 25.05) for the extension.
+- GNOME desktop with **GNOME Shell 50 or 51** (e.g. NixOS 25.05 / 26.05) for the extension.
 - Your user is a member of the **`users`** group (the udev rule grants the
   `users` group access to the dongle's hidraw node):
   ```bash
@@ -155,7 +155,7 @@ Afterwards, reload the shell (Alt+F2 → `r`) if the extension changed.
 |---|---|
 | Service starts, reports `disconnected` permanently | Dongle not detected? Check `ls /sys/class/hidraw/hidraw*/device`; the udev rule only takes effect after reconnecting the dongle or `sudo udevadm control --reload-rules && sudo udevadm trigger`. |
 | `hs80max.service` not running | `journalctl --user -u hs80max` – check for permission errors; make sure your user is in the `users` group and you logged in again. |
-| Extension does not appear in GNOME settings | Is the folder `/run/current-system/sw/share/gnome-shell/extensions/hs80max@originaljohann.dev/` present? `metadata.json` must cover your GNOME with `shell-version: ["50"]`. |
+| Extension does not appear in GNOME settings | Is the folder `/run/current-system/sw/share/gnome-shell/extensions/hs80max@originaljohann.dev/` present? `metadata.json` must cover your GNOME with `shell-version: ["50", "51"]`. |
 | Extension shows “disconnected”, but the service is running | The extension runs as a **user** – it only sees the session D-Bus of that same user. `status.json` (point 6) shows whether the daemon delivers status at all. |
 
 ## 9. Alternatives (short form)

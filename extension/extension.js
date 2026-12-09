@@ -1,4 +1,4 @@
-// Corsair HS80 Max Status - GNOME Shell 50 extension.
+// Corsair HS80 Max Status - GNOME Shell 50/51 extension.
 //
 // Shows two small symbolic icons in the top bar: a connection icon
 // (headset connected / headset off / not connected) and a microphone icon

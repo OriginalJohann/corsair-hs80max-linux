@@ -52,13 +52,13 @@ status is read from the dongle over a proprietary HID protocol on
 | `service/hs80max_service/` | Python daemon (`pydbus`): HID protocol I/O, connection-mode detection, D-Bus API `com.corsair.hs80max` (properties `Mode`, `Battery`, `MicMuted`, `UpdatedAt`) and an atomically written `$XDG_RUNTIME_DIR/hs80max/status.json` that the extension watches. |
 | `service/hs80max.service` | systemd user unit (started at login, `Restart=on-failure`). |
 | `service/nixos/hs80max.nix` | NixOS module: udev rule, systemd user unit and the GNOME extension as a system-wide Nix package, in one option. |
-| `extension/` | GNOME Shell extension (Shell 50) — D-Bus client + top-bar UI with symbolic icons. |
+| `extension/` | GNOME Shell extension (Shell 50–51) — D-Bus client + top-bar UI with symbolic icons. |
 | `resources/` | Protocol research, datasheet and reference sources. |
 | `shells/dev.nix` | Nix development shell (python3, pydbus, gi, dbus, wireplumber). |
 
 ## Requirements
 
-- GNOME Shell **50** (e.g. NixOS 25.05) for the extension
+- GNOME Shell **50 or 51** (e.g. NixOS 25.05 / 26.05) for the extension
 - Python 3 with `pydbus` and `python3-gi` (bundled automatically on NixOS)
 - The HS80 Max USB dongle (a service without dongle simply reports
   `disconnected`)

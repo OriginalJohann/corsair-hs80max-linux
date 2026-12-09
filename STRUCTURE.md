@@ -36,7 +36,7 @@ corsair-hs80max-linux/
 │   ├── test_dbus.sh           # E2E D-Bus test script
 │   ├── test_dbus_signal.py    # Status-file & thread-safety tests (no hardware)
 │   └── test_hid_protocol.py   # Pytest unit tests (HID protocol, no hardware)
-├── extension/                 # GNOME Shell extension (Shell 50) – Phase 2
+├── extension/                 # GNOME Shell extension (Shell 50–51) – Phase 2
 │   ├── metadata.json
 │   ├── extension.js           # D-Bus client (com.corsair.hs80max) + status-file
 │   │                          # monitor (live updates) + tray UI (see Key Facts)
