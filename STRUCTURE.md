@@ -13,7 +13,6 @@ corsair-hs80max-linux/
 ├── STRUCTURE.md               # This file – keep in sync with changes
 ├── plans/                     # Planning & audit files
 ├── flake.nix                  # Flake: exposes nixosModules.hs80max (no own inputs — tracks host nixpkgs)
-├── vscode_shell.nix           # VSCode-integrated dev shell (import <nixpkgs> based)
 ├── resources/
 │   ├── battery-protocol.md    # HS80 Max HID battery protocol (verified)
 │   ├── produktblatt.pdf       # Product datasheet
