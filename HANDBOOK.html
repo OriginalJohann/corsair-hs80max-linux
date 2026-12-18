@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>corsair-hs80max-linux — User Handbook</title>
+<style>
+
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --meta: #475569;
+    --border: #E2E8F0;
+    --accent: #1D4ED8;
+    --code-bg: #F1F5F9;
+    --code-text: #0B1220;
+    --dark: #0F172A;
+    --dark-surface: #1E293B;
+    --dark-text: #E2E8F0;
+    --dark-meta: #94A3B8;
+    --dark-border: #334155;
+    --accent-light: #60A5FA;
+    --callout-bg: #F1F5F9;
+    --callout-border: #60A5FA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+
+  /* ── Hero ─────────────────────────────────────────── */
+  .hero {
+    background: var(--dark);
+    color: var(--dark-text);
+    padding: 56px 24px 44px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .hero h1 .accent { color: var(--accent-light); }
+  .hero p {
+    margin: 12px auto 0;
+    max-width: 640px;
+    color: var(--dark-meta);
+    font-size: 1rem;
+  }
+  .hero .crumb {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: var(--dark-meta);
+    border: 1px solid var(--dark-border);
+    border-radius: 999px;
+    padding: 4px 14px;
+    background: var(--dark-surface);
+  }
+
+  /* ── Layout ───────────────────────────────────────── */
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 120px;
+  }
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .toc h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--meta);
+    margin-bottom: 12px;
+  }
+  .toc ol { list-style: none; }
+  .toc li { margin: 6px 0; }
+  .toc a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .toc a:hover { text-decoration: underline; }
+  .toc .sub {
+    list-style: none;
+    margin: 2px 0 6px 20px;
+    font-size: 0.92rem;
+  }
+  .toc .sub a { color: var(--meta); font-weight: 400; }
+
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+  .repo-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+  }
+  section.card h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    scroll-margin-top: 20px;
+  }
+  section.card h3 {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin: 24px 0 8px;
+    scroll-margin-top: 20px;
+  }
+  section.card p { margin: 10px 0; }
+  section.card ul, section.card ol { margin: 10px 0 10px 22px; }
+  section.card li { margin: 5px 0; }
+  section.card strong { font-weight: 600; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 4px;
+    padding: 2px 6px;
+  }
+  pre {
+    background: var(--dark);
+    color: var(--dark-text);
+    border: 1px solid var(--dark-border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    margin: 12px 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.93rem;
+  }
+  th, td {
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    vertical-align: top;
+  }
+  th { color: var(--meta); font-weight: 600; }
+  blockquote {
+    background: var(--callout-bg);
+    border-left: 3px solid var(--callout-border);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 16px;
+    margin: 12px 0;
+    color: var(--text);
+    font-size: 0.94rem;
+  }
+  blockquote p { margin: 6px 0; }
+  .note-label { font-weight: 600; }
+  a { color: var(--accent); }
+  footer.page-foot {
+    text-align: center;
+    color: var(--meta);
+    font-size: 0.85rem;
+    padding-bottom: 40px;
+  }
+  .lang-de h2, .lang-de h3 { color: var(--text); }
+
+  /* ── Floating nav buttons ─────────────────────────── */
+  .fab {
+    position: fixed;
+    z-index: 50;
+    bottom: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: var(--accent);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+  }
+  .fab:hover { background: #1539b0; }
+  #tocBtn { left: 20px; flex-direction: column; gap: 4px; padding: 14px; }
+  #tocBtn .burger { display: flex; flex-direction: column; gap: 3px; }
+  #tocBtn .burger span {
+    display: block; width: 18px; height: 2px; background: #FFFFFF; border-radius: 2px;
+  }
+  #topBtn { right: 20px; }
+
+  /* ── Nav panel (burger) ───────────────────────────── */
+  #navScrim {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(15, 23, 42, 0.35);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  #navPanel {
+    position: fixed; z-index: 70;
+    left: 16px; bottom: 72px;
+    width: 300px; max-width: calc(100vw - 32px);
+    max-height: 70vh; overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+    padding: 18px 20px;
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  body.nav-open #navScrim { opacity: 1; pointer-events: auto; }
+  body.nav-open #navPanel { opacity: 1; transform: none; pointer-events: auto; }
+  #navPanel h4 {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--meta); margin-bottom: 10px;
+  }
+  #navPanel ol { list-style: none; }
+  #navPanel li { margin: 7px 0; }
+  #navPanel a { color: var(--accent); text-decoration: none; font-weight: 500; font-size: 0.92rem; }
+  #navPanel a:hover { text-decoration: underline; }
+  #navPanel .sub { list-style: none; margin-left: 16px; }
+  #navPanel .sub a { color: var(--meta); font-weight: 400; font-size: 0.86rem; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.5rem; }
+    section.card { padding: 20px; }
+    #navPanel { left: 16px; right: 16px; width: auto; }
+  }
+
+  .fab.hidden { opacity: 0; pointer-events: none; transform: translateY(6px); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1><span class="accent">corsair-hs80max-linux</span> — User Handbook</h1>
+  <p>Deployment, verification and development for the HS80 Max GNOME integration.</p>
+</header>
+
+<main>
+
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#corsair">Deploy, Verify &amp; Develop</a></li>
+    </ol>
+  </nav>
+
+<section class="card" id="corsair">
+    <span class="repo-tag">workspaces/corsair-hs80max-linux</span>
+    <h2>corsair-hs80max-linux — Deploy, Verify &amp; Develop</h2>
+
+    <h3>Requirements</h3>
+    <ul>
+      <li>GNOME Shell <strong>50 or 51</strong> (e.g. NixOS 25.05 / 26.05) for the extension</li>
+      <li>Python 3 with <code>pydbus</code> and <code>python3-gi</code>
+          (bundled automatically on NixOS)</li>
+      <li>The HS80 Max USB dongle (a service without dongle simply reports
+          <code>disconnected</code>)</li>
+      <li>the GNOME system sound panel (<code>gnome-control-center sound</code>, resolved
+          against <code>$PATH</code> to skip dangling NixOS wrapper symlinks) for the
+          volume-mixer shortcut</li>
+    </ul>
+
+    <h3>Deployment</h3>
+    <p>Two installation paths are provided.</p>
+
+    <p><strong>NixOS (flake module)</strong></p>
+    <p>Add the repo as a flake input to your host flake and enable one option:</p>
+<pre><code># flake.nix
+inputs.corsair-hs80max-linux.url = "github:OriginalJohann/corsair-hs80max-linux";
+
+# configuration.nix
+modules = [ ... corsair-hs80max-linux.nixosModules.hs80max ];
+services.hs80max.enable = true;   # installs service AND extension</code></pre>
+    <p>Then run <code>nixos-rebuild switch</code> — the module installs the udev rule and
+       the systemd user unit, and the GNOME extension as a system-wide Nix package (no
+       D-Bus policy is needed: the default session policy already allows owning the bus
+       name). The user service is restarted automatically on every switch. Afterwards
+       enable the extension once via GNOME Settings → Extensions.</p>
+    <p><strong>Full guide</strong> (flakes, local testing, verification, troubleshooting):
+       <code>NIXOS-SETUP.md</code> in the repo.</p>
+
+    <p><strong>Non-NixOS (install script)</strong></p>
+<pre><code>./install.sh</code></pre>
+    <p>The script checks for <code>python3</code>/<code>pydbus</code>/<code>gi</code>, then
+       installs the udev rule to <code>/etc/udev/rules.d/</code>, the D-Bus policy to
+       <code>/etc/dbus-1/session.conf.d/</code> (takes effect at next login), a systemd user
+       unit (with a generated wrapper pointing at this checkout) and the extension into
+       <code>~/.local/share/gnome-shell/extensions/</code>. Afterwards enable the extension
+       once and replug the dongle so the udev rule applies to its hidraw node.</p>
+
+    <h3>Verifying</h3>
+<pre><code>systemctl --user status hs80max
+journalctl --user -u hs80max -f
+cat "$XDG_RUNTIME_DIR/hs80max/status.json"   # {"mode": "connected", "battery": 87, ...}
+
+dbus-send --session --print-reply --dest=com.corsair.hs80max \
+  /com/corsair/hs80max com.corsair.hs80max.GetStatus</code></pre>
+    <p>Quick hardware check without the daemon (opens the dongle directly and prints
+       battery / mic status – useful to diagnose permission or udev issues):</p>
+<pre><code>PYTHONPATH=service python3 -m hs80max_service.hid_protocol</code></pre>
+
+    <h3>Development</h3>
+<pre><code>nix shell ./shells/dev.nix        # dev environment
+./service/test_dbus.sh            # E2E D-Bus test</code></pre>
+    <p>Extension testing: run a separate dev shell with
+       <code>dbus-run-session -- gnome-shell --devkit</code> so the real session is not
+       disturbed.</p>
+  </section>
+
+  <footer class="page-foot">
+    corsair-hs80max-linux User Handbook · extracted from the repo&apos;s markdown files
+  </footer>
+
+</main>
+
+<button id="topBtn" class="fab hidden" aria-label="Scroll to top">To top ↑</button>
+<button id="tocBtn" class="fab hidden" aria-label="Open table of contents">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+<div id="navScrim"></div>
+<nav id="navPanel" aria-label="Table of contents">
+  <h4>Contents</h4>
+  <ol>
+    <li><a href="#corsair">Deploy, Verify &amp; Develop</a></li>
+  </ol>
+</nav>
+
+<script>
+(function () {
+  var toc = document.getElementById('toc');
+  var topBtn = document.getElementById('topBtn');
+  var tocBtn = document.getElementById('tocBtn');
+  var navPanel = document.getElementById('navPanel');
+  var navScrim = document.getElementById('navScrim');
+
+  function closeNav() {
+    document.body.classList.remove('nav-open');
+  }
+  tocBtn.addEventListener('click', function () {
+    document.body.classList.toggle('nav-open');
+  });
+  navScrim.addEventListener('click', closeNav);
+  navPanel.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', closeNav);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeNav();
+  });
+
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function onScroll() {
+    var pastToc = window.scrollY > Math.max(120, toc.offsetTop + toc.offsetHeight - 40);
+    tocBtn.classList.toggle('hidden', !pastToc);
+    topBtn.classList.toggle('hidden', window.scrollY < 120);
+    if (!pastToc) closeNav();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

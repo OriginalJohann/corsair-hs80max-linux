@@ -10,6 +10,7 @@ corsair-hs80max-linux/
 ├── NIXOS-SETUP.md             # Guide: module integration into a flake NixOS config
 ├── install.sh                 # Installer for non-NixOS systems (udev, user unit, extension)
 ├── README.md                  # Project overview (updated in Phase 3)
+├── HANDBOOK.html            # User Handbook (requirements, deployment, verification, development)
 ├── STRUCTURE.md               # This file – keep in sync with changes
 ├── plans/                     # Planning & audit files
 ├── flake.nix                  # Flake: exposes nixosModules.hs80max (no own inputs — tracks host nixpkgs)
